@@ -11,7 +11,7 @@ export const Home = ({ lang }) => {
     setDisplayedText('');
     let currentIndex = 0;
 
-    // Only delay on very first mount
+    // Pongo delay solo cuando abres la página o recargas
     const delay = isFirstMount.current ? 3000 : 0; // 3 seconds
 
     timeoutRef.current = setTimeout(() => {
@@ -22,7 +22,7 @@ export const Home = ({ lang }) => {
           clearInterval(intervalRef.current);
         }
       }, 100);
-      // Set isFirstMount to false AFTER the first timeout runs
+      // Ponemos isFirstMount a false para que no se vuelva a aplicar el delay
       isFirstMount.current = false;
     }, delay);
 
