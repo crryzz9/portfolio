@@ -2,13 +2,9 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { FaGlobeAmericas } from "react-icons/fa";
 
-export const Navbar = ({ menuOpen, setMenuOpen, lang, setLang }) => {
+export const Navbar = ({ lang, setLang }) => {
     const navRef = useRef(null);
     const linksRef = useRef([]);
-
-    useEffect(() => {
-        document.body.style.overflow = menuOpen ? "hidden" : "";
-    }, [menuOpen]);
 
     useEffect(() => {
         const timeout = setTimeout(() => {
@@ -44,17 +40,34 @@ export const Navbar = ({ menuOpen, setMenuOpen, lang, setLang }) => {
                 <div className="flex items-center  h-16">
                     <a
                         href="#home"
-                        className="font-mono pl-10 text-3xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent leading-right "
+                        className="font-mono pl-10 text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent leading-right "
                     >
                         {" "}
                         Victor <span>Reig</span>
                     </a>
 
-                    <div
-                        className="w-7 h-5 relative cursor-pointer z-40 md:hidden"
-                        onClick={() => setMenuOpen((prev) => !prev)}
-                    >
-                        &#9776;
+                    <div className="md:hidden ml-auto flex items-center space-x-2">
+                        <FaGlobeAmericas className="text-lg text-blue-400" />
+                        <button
+                            onClick={() => setLang("en")}
+                            className={`px-2 py-1 rounded text-xs font-semibold transition-colors ${
+                                lang === "en"
+                                    ? "bg-blue-600 text-white"
+                                    : "bg-gray-700 text-gray-300 hover:bg-blue-800"
+                            }`}
+                        >
+                            EN
+                        </button>
+                        <button
+                            onClick={() => setLang("es")}
+                            className={`px-2 py-1 rounded text-xs font-semibold transition-colors ${
+                                lang === "es"
+                                    ? "bg-blue-600 text-white"
+                                    : "bg-gray-700 text-gray-300 hover:bg-blue-800"
+                            }`}
+                        >
+                            ES
+                        </button>
                     </div>
 
                     <div className="hidden md:flex space-x-8 items-center pl-60">

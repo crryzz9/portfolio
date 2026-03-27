@@ -46,7 +46,7 @@ export default function About({ lang }) {
   }, [])
 
 return (
-  <div className="min-h-screen flex items-center justify-center bg-gray-800 text-white p-4 relative">
+  <section id="about" className="min-h-screen flex items-center justify-center bg-gray-800 text-white p-4 relative">
     {/* Texto "try dragging" con flecha */}
     
     <div className="absolute top-6 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
@@ -102,6 +102,6 @@ return (
         </div>
       </div>
     </div>
-  </div>
+  </section>
 )
 }
