@@ -13,7 +13,7 @@ export const Contact = ({ lang }) => {
 	const t = texts[lang] || texts.en
 
 	return (
-		<section id="contact" className="min-h-screen flex items-center justify-center bg-gray-800 text-white px-6">
+		<section id="contact" className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-800 to-gray-900 text-white px-6">
 			<div className="max-w-2xl text-center">
 				<h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
 					{t.title}
