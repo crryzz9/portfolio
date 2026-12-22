@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import './App.css'
 import './index.css'
-import { VscCode, VscHome, VscMail, VscPerson } from 'react-icons/vsc'
+import { VscBriefcase, VscCode, VscHome, VscMail, VscPerson } from 'react-icons/vsc'
 
 import { useScrollAnimations } from './useScrollAnimations'
 import { LoadingScreen } from './components/LoadingScreen'
@@ -10,6 +10,7 @@ import Dock from './components/Dock'
 import { Home } from './components/sections/Home'
 import About from './components/sections/About' // ✅ Importació correcta si uses export default
 import { Project } from './components/sections/Project'
+import { Experience } from './components/sections/Experience'
 import { Contact } from './components/sections/Contact'
 
 // El navegador puede tener el almacenamiento bloqueado: entonces simplemente no se recuerda
@@ -62,8 +63,8 @@ function App() {
   }, [])
 
   const texts = {
-    en: { home: 'Home', about: 'About', projects: 'Projects', contact: 'Contact' },
-    es: { home: 'Inicio', about: 'Sobre mí', projects: 'Proyectos', contact: 'Contacto' },
+    en: { home: 'Home', about: 'About', projects: 'Projects', experience: 'Experience', contact: 'Contact' },
+    es: { home: 'Inicio', about: 'Sobre mí', projects: 'Proyectos', experience: 'Experiencia', contact: 'Contacto' },
   }
   const t = texts[lang] || texts.en
 
@@ -71,6 +72,7 @@ function App() {
     { icon: <VscHome size={18} />, id: 'home', label: t.home },
     { icon: <VscPerson size={18} />, id: 'about', label: t.about },
     { icon: <VscCode size={18} />, id: 'projects', label: t.projects },
+    { icon: <VscBriefcase size={18} />, id: 'experience', label: t.experience },
     { icon: <VscMail size={18} />, id: 'contact', label: t.contact },
   ]
 
@@ -83,6 +85,7 @@ function App() {
         <Home lang={lang} isLoaded={isLoaded} />
         <About lang={lang} /> {/* ✅ Aquí afegeixes la secció */}
         <Project lang={lang} />
+        <Experience lang={lang} />
         <Contact lang={lang} />
         </main>
         <Dock

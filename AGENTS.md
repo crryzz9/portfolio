@@ -31,13 +31,14 @@ Four pieces of state live at the root and are threaded as props:
 - `lang` — saved in `localStorage`, defaults to the browser language; `"en"` or `"es"`, passed down to every section for bilingual text
 
 ### Sections (`src/components/sections/`)
-Each section is a full-viewport (`min-h-screen`) component identified by an `id` anchor (`#home`, `#about`, `#projects`, `#contact`). Navigation uses plain `href="#section"` anchor links — there is no client-side router.
+Each section is a full-viewport (`min-h-screen`) component identified by an `id` anchor (`#home`, `#about`, `#projects`, `#experience`, `#contact`). Navigation uses plain `href="#section"` anchor links — there is no client-side router.
 
 | File | Status | Notes |
 |------|--------|-------|
 | `Home.jsx` | Done | Typewriter effect and GSAP entrance; both start when `isLoaded` turns true |
 | `About.jsx` | Done | Swapy drag-and-drop info cards; `export default` (unlike other named exports) |
 | `Project.jsx` | Done | Data lives in `src/data/projects.js` (both languages); details open in `ProjectDialog.jsx` |
+| `Experience.jsx` | Done | Timeline of jobs, oldest first (horizontal from `md`); data in `src/data/experience.js` |
 | `Contact.jsx` | Done | Email from `VITE_CONTACT_EMAIL` (mailto link, Gmail compose and copy buttons; hidden if unset) and LinkedIn/GitHub links; no form, by choice |
 
 ### i18n pattern

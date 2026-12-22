@@ -11,7 +11,7 @@ export const Navbar = ({ items, active, lang, setLang }) => (
                 Victor Reig
             </a>
 
-            <nav aria-label={lang === "es" ? "Principal" : "Primary"} className="hidden md:flex gap-8">
+            <nav aria-label={lang === "es" ? "Principal" : "Primary"} className="hidden md:flex gap-4 lg:gap-8 text-sm lg:text-base whitespace-nowrap">
                 {items.map(({ id, label }) => (
                     <a
                         key={id}

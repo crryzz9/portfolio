@@ -60,6 +60,27 @@ export function useScrollAnimations(scope, lang) {
       })
     })
 
+    // Experiencia: la línea avanza con el scroll y cada puesto aparece cuando lo alcanza
+    mm.add({ wide: '(min-width: 768px)', motion: '(prefers-reduced-motion: no-preference)' }, ({ conditions }) => {
+      if (!conditions.motion) return
+      const { wide } = conditions
+      const stops = gsap.utils.toArray('[data-stop]')
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: '[data-timeline]',
+          start: 'top 85%',
+          end: wide ? 'top 38%' : 'bottom 80%',
+          scrub: 0.5,
+        },
+      })
+      timeline.from('[data-line-progress]', { [wide ? 'scaleX' : 'scaleY']: 0, duration: stops.length, ease: 'none' }, 0)
+      gsap.utils.toArray('[data-dot]').forEach((dot, index) => {
+        timeline
+          .from(dot, { scale: 0, duration: 0.3 }, index)
+          .from(stops[index], { opacity: 0, y: 40, duration: 0.8 }, index)
+      })
+    })
+
     return () => mm.revert()
   }, [scope])
 
