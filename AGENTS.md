@@ -17,7 +17,7 @@ There is no test framework configured in this project.
 
 - **React 19** (JSX, no TypeScript) + **Vite 6**
 - **Tailwind CSS v4** — loaded via the `@tailwindcss/vite` Vite plugin; styles are imported with `@import "tailwindcss"` in `src/index.css` (not the old `@tailwind` directives)
-- **GSAP** — used for entry animations (navbar slide-in, loading bar)
+- **GSAP** — loading bar, hero entrance, and ScrollTrigger scroll animations (all in `src/useScrollAnimations.js`, targeted via `data-*` attributes)
 - **Swapy** — used in the About section for drag-and-drop card rearrangement
 - **Three.js** — installed but not yet integrated
 - **emailjs-com** — installed for the Contact section (not yet implemented)
@@ -27,9 +27,9 @@ There is no test framework configured in this project.
 ## Architecture
 
 ### App-level state (`src/App.jsx`)
-Three pieces of state live at the root and are threaded as props:
+Four pieces of state live at the root and are threaded as props:
 - `isLoaded` — controls visibility; the whole page is `opacity-0` until `LoadingScreen` calls `onComplete`
-- `menuOpen` — shared between `Navbar` (hamburger toggle) and `MobileMenu` (renders/hides overlay)
+- `active` — id of the section crossing the middle of the viewport; highlights it in `Navbar` (desktop) and `Dock` (mobile)
 - `lang` — `"en"` or `"es"`, passed down to every section for bilingual text
 
 ### Sections (`src/components/sections/`)
@@ -37,10 +37,10 @@ Each section is a full-viewport (`min-h-screen`) component identified by an `id`
 
 | File | Status | Notes |
 |------|--------|-------|
-| `Home.jsx` | Done | Typewriter effect; 3 s delay on first mount, instant on lang switch |
+| `Home.jsx` | Done | Typewriter effect and GSAP entrance; both start when `isLoaded` turns true |
 | `About.jsx` | Done | Swapy drag-and-drop info cards; `export default` (unlike other named exports) |
-| `Project.jsx` | Empty | Placeholder |
-| `Contact.jsx` | Empty | Placeholder; emailjs-com is already installed |
+| `Project.jsx` | Done | Data lives in `src/data/projects.js` (both languages); details open in `ProjectDialog.jsx` |
+| `Contact.jsx` | Done | GitHub link; no form yet (emailjs-com is installed) |
 
 ### i18n pattern
 There is no i18n library. Each component that needs translated text defines a local `texts = { en: {...}, es: {...} }` object and resolves it via `const t = texts[lang] \|\| texts.en`. Follow this same pattern when adding new sections.

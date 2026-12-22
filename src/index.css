@@ -1,5 +1,30 @@
 @import "tailwindcss";
 
+html {
+ color-scheme: dark;
+ scrollbar-gutter: stable;
+}
+
+/* Con un detalle abierto, la página de detrás no se desplaza */
+html:has(dialog[open]) {
+ overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+ html {
+  scroll-behavior: smooth;
+ }
+}
+
+:focus-visible {
+ outline: 2px solid var(--color-blue-400);
+ outline-offset: 4px;
+}
+
+@utility section-title {
+ @apply w-fit pb-2 text-5xl md:text-7xl font-bold tracking-tight bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent;
+}
+
 html, 
 body {
  margin: 0;

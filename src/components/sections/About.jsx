@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { createSwapy } from 'swapy'
+import { FiArrowDown } from 'react-icons/fi'
 
 
 export default function About({ lang }) {
@@ -8,23 +9,27 @@ export default function About({ lang }) {
 
   const texts = {
     en: {
+      title: "About me",
+      drag: "Try dragging the cards",
       who: "Who I am",
-      whoText: "I'm a passionate web developer who loves building intuitive and creative user interfaces.",
-      languages: "Languages",
-      spoken: "Spoken",
+      whoText: "I'm a passionate full stack developer who loves building intuitive and creative web apps, from the interface to the server.",
+      languages: "Languages I speak",
+      languageList: "English, Spanish, Catalan",
       goals: "Goals",
-      goalsText: "Become a full stack developer, work in AI-related projects, and contribute to open-source.",
+      goalsText: "Work on AI-related projects and contribute to open-source.",
       hobbies: "Hobbies",
       basketball: "🏀 Basketball",
       travel: "✈️ Travel"
     },
     es: {
+      title: "Sobre mí",
+      drag: "Prueba a arrastrar las tarjetas",
       who: "Quién soy",
-      whoText: "Soy un desarrollador web apasionado al que le encanta crear interfaces intuitivas y creativas.",
-      languages: "Idiomas",
-      spoken: "Hablados",
+      whoText: "Soy un desarrollador full stack apasionado al que le encanta crear aplicaciones web intuitivas y creativas, de la interfaz al servidor.",
+      languages: "Idiomas que hablo",
+      languageList: "Inglés, español, catalán",
       goals: "Objetivos",
-      goalsText: "Convertirme en desarrollador full stack, trabajar en proyectos de IA y contribuir a open-source.",
+      goalsText: "Trabajar en proyectos de IA y contribuir a open-source.",
       hobbies: "Aficiones",
       basketball: "🏀 Baloncesto",
       travel: "✈️ Viajar"
@@ -35,9 +40,9 @@ export default function About({ lang }) {
 
   useEffect(() => {
     if (container.current) {
-      swapy.current = createSwapy(container.current)
-      swapy.current.onSwap((event) => {
-        console.log("Swapped:", event)
+      swapy.current = createSwapy(container.current, {
+        // En táctil hay que mantener pulsado, para poder hacer scroll sobre las tarjetas
+        dragOnHold: window.matchMedia("(pointer: coarse)").matches,
       })
     }
     return () => {
@@ -45,63 +50,54 @@ export default function About({ lang }) {
     }
   }, [])
 
-return (
-  <section id="about" className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-800 to-gray-700 text-white p-4 relative">
-    {/* Texto "try dragging" con flecha */}
-    
-    <div className="absolute top-6 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
-      <svg className="w-5 h-5 text-gray-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-      </svg>
-      <p className="text-gray-400 text-sm">try dragging</p>
-    </div>
+  const card = "rounded-3xl shadow-md p-7 h-full min-h-52 flex flex-col justify-between gap-6 text-blue-800 select-none cursor-grab active:cursor-grabbing"
+  const label = "text-gray-500 text-sm"
 
-    {/* Grid con ancho completo y sin gap entre columnas */}
-    <div ref={container} className="grid grid-cols-1 md:grid-cols-[auto_1fr] w-full max-w-140">
-      {/* Columna izquierda (divs 1 y 3 - estrechos) */}
-      <div className="space-y-6">
-        {/* Div 1 - Estrecho */}
-        <div data-swapy-slot="a" className="rounded-3xl w-48">
-          <div data-swapy-item="a" className="bg-white rounded-3xl shadow-md p-6 h-full">
-            <h3 className="text-gray-500 text-sm mb-2">{t.who}</h3>
-            <p className="text-blue-800 text-base font-medium">{t.whoText}</p>
-          </div>
+  return (
+    <section id="about" className="bg-gradient-to-b from-gray-800 to-gray-700 text-white px-5 py-28 md:py-36">
+      <div className="max-w-6xl mx-auto">
+        <div data-slide="-240" className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="section-title">{t.title}</h2>
+          <p className="flex items-center gap-2 text-gray-300">
+            {t.drag}
+            <FiArrowDown aria-hidden="true" />
+          </p>
         </div>
 
-        {/* Div 3 - Estrecho */}
-        <div data-swapy-slot="c" className="rounded-3xl w-48">
-          <div data-swapy-item="c" className="bg-white rounded-3xl shadow-md p-6 h-full">
-            <h3 className="text-gray-500 text-sm mb-2">{t.goals}</h3>
-            <p className="text-blue-800 text-base font-medium">{t.goalsText}</p>
+        {/* Todas las tarjetas miden lo mismo para que cualquier intercambio quede equilibrado */}
+        <div ref={container} className="mt-12 grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-6">
+          <div data-swapy-slot="a" className="rounded-3xl">
+            <div data-swapy-item="a" className={`bg-white ${card}`}>
+              <h3 className={label}>{t.who}</h3>
+              <p className="text-xl font-medium text-pretty">{t.whoText}</p>
+            </div>
+          </div>
+
+          <div data-swapy-slot="b" className="rounded-3xl">
+            <div data-swapy-item="b" className={`bg-gray-100 ${card}`}>
+              <h3 className={label}>{t.languages}</h3>
+              <p className="text-3xl lg:text-4xl font-bold tracking-tight text-balance">{t.languageList}</p>
+            </div>
+          </div>
+
+          <div data-swapy-slot="c" className="rounded-3xl">
+            <div data-swapy-item="c" className={`bg-gray-100 ${card}`}>
+              <h3 className={label}>{t.goals}</h3>
+              <p className="text-xl font-medium text-pretty">{t.goalsText}</p>
+            </div>
+          </div>
+
+          <div data-swapy-slot="d" className="rounded-3xl">
+            <div data-swapy-item="d" className={`bg-white ${card}`}>
+              <h3 className={label}>{t.hobbies}</h3>
+              <div className="text-3xl lg:text-4xl font-bold tracking-tight">
+                <p>{t.basketball}</p>
+                <p>{t.travel}</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-
-      {/* Columna derecha (divs 2 y 4 - anchos) */}
-      <div className="space-y-6 pl-6"> {/* Añado padding-left para separación */}
-        {/* Div 2 - Ancho */}
-        <div data-swapy-slot="b" className="rounded-3xl w-full">
-          <div data-swapy-item="b" className="bg-gray-100 rounded-3xl shadow-md p-6 h-full">
-            <div className="flex justify-between text-gray-500 text-sm">
-              <span>{t.languages}</span>
-              <span>{t.spoken}</span>
-            </div>
-            <div className="text-center text-blue-800 text-2xl font-bold mt-4">
-              English, Spanish, Catalan
-            </div>
-          </div>
-        </div>
-
-        {/* Div 4 - Ancho */}
-        <div data-swapy-slot="d" className="rounded-3xl w-full">
-          <div data-swapy-item="d" className="bg-white rounded-3xl shadow-md p-6 h-full">
-            <h3 className="text-gray-500 text-sm mb-2">{t.hobbies}</h3>
-            <p className="text-blue-800 text-xl font-bold">{t.basketball}</p>
-            <p className="text-blue-800 text-xl font-bold">{t.travel}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-)
+    </section>
+  )
 }
