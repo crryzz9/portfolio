@@ -39,13 +39,13 @@ export const projects = [
     gallery: [],
     en: {
       name: 'Incident management panel',
-      summary: 'An internal panel for managing incidents at a logistics company.',
+      summary: 'An internal company panel for managing incidents.',
       work: 'A panel connected to an existing database and to an external web service.',
       decision: 'The existing database is used in read-only mode: the panel consults its data without modifying it.',
     },
     es: {
       name: 'Panel de gestión de incidencias',
-      summary: 'Panel interno para gestionar incidencias en una empresa de logística.',
+      summary: 'Panel interno de empresa para gestionar incidencias.',
       work: 'Un panel conectado a una base de datos existente y a un webservice externo.',
       decision: 'La base de datos existente se usa en modo solo consulta: el panel lee sus datos sin modificarlos.',
     },
