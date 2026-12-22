@@ -61,29 +61,74 @@ export function useScrollAnimations(scope, lang) {
     })
 
     // Experiencia: la línea avanza con el scroll y cada puesto aparece cuando lo alcanza
-    mm.add({ wide: '(min-width: 768px)', motion: '(prefers-reduced-motion: no-preference)' }, ({ conditions }) => {
-      if (!conditions.motion) return
-      const { wide } = conditions
-      const stops = gsap.utils.toArray('[data-stop]')
+    const reveal = (timeline, dot, at) =>
+      timeline
+        .from(dot, { scale: 0, duration: 0.3 }, at)
+        .from(dot.parentElement.querySelector('[data-stop]'), { opacity: 0, y: 40, duration: 0.4 }, at)
+
+    // Horizontal: la sección se queda fija y cada año tiene su propio tramo de scroll
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      const section = document.querySelector('#experience')
+      const line = section.querySelector('[data-timeline]')
+      const [first, ...rest] = gsap.utils.toArray('[data-dot]')
+
+      // El primer año aparece al llegar, antes de fijarse
+      reveal(gsap.timeline({
+        scrollTrigger: { trigger: line, start: 'top 85%', endTrigger: section, end: 'top 10%', scrub: 0.5 },
+      }), first, 0)
+
       const timeline = gsap.timeline({
         scrollTrigger: {
-          trigger: '[data-timeline]',
-          start: 'top 85%',
-          end: wide ? 'top 38%' : 'bottom 80%',
+          trigger: section,
+          // En ventanas bajas se fija un poco más tarde, para que quepa la línea entera
+          start: () => {
+            const hidden = line.getBoundingClientRect().bottom - section.getBoundingClientRect().top + 24 - window.innerHeight
+            return `top+=${Math.max(0, hidden)} top`
+          },
+          end: '+=150%',
+          pin: true,
           scrub: 0.5,
+          refreshPriority: 1, // añade alto a la página: se calcula antes que lo de debajo
         },
       })
-      timeline.from('[data-line-progress]', { [wide ? 'scaleX' : 'scaleY']: 0, duration: stops.length, ease: 'none' }, 0)
-      gsap.utils.toArray('[data-dot]').forEach((dot, index) => {
-        timeline
-          .from(dot, { scale: 0, duration: 0.3 }, index)
-          .from(stops[index], { opacity: 0, y: 40, duration: 0.8 }, index)
+      timeline.from('[data-line-progress]', { scaleX: 0, duration: rest.length + 1, ease: 'none' }, 0)
+      rest.forEach((dot, index) => reveal(timeline, dot, index + 1))
+
+      // El menú lleva al final del tramo, con la línea ya completa
+      const goToEnd = (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || !event.target.closest('a[href="#experience"]')) return
+        event.preventDefault()
+        window.history.pushState(null, '', '#experience')
+        window.scrollTo({ top: timeline.scrollTrigger.end })
+      }
+      document.addEventListener('click', goToEnd)
+      return () => document.removeEventListener('click', goToEnd)
+    })
+
+    // Vertical: la punta de la línea va siempre al 65% de la pantalla
+    mm.add('(max-width: 767.98px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.from('[data-line-progress]', {
+        scaleY: 0,
+        ease: 'none',
+        scrollTrigger: { trigger: '[data-timeline]', start: 'top+=24 65%', end: 'bottom 65%', scrub: true },
+      })
+      gsap.utils.toArray('[data-dot]').forEach((dot) => {
+        reveal(gsap.timeline({
+          scrollTrigger: { trigger: dot.parentElement, start: 'top+=24 65%', toggleActions: 'play none none reverse' },
+        }), dot, 0)
       })
     })
 
     return () => mm.revert()
   }, [scope])
 
-  // Los textos cambian de alto con el idioma
+  // Los textos cambian de alto cuando termina de cargar la tipografía
+  useEffect(() => {
+    const refresh = () => ScrollTrigger.refresh()
+    document.fonts.addEventListener('loadingdone', refresh)
+    return () => document.fonts.removeEventListener('loadingdone', refresh)
+  }, [])
+
+  // Y también con el idioma
   useEffect(() => ScrollTrigger.refresh(), [lang])
 }

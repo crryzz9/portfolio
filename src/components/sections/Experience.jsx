@@ -9,8 +9,8 @@ export const Experience = ({ lang }) => {
 	const t = texts[lang] || texts.en
 
 	return (
-		<section id="experience" className="bg-gray-800 text-white px-5 py-28 md:py-36">
-			<div className="max-w-6xl mx-auto">
+		<section id="experience" className="bg-gray-800 text-white px-5 py-28 md:py-36 md:flex md:min-h-screen md:flex-col md:justify-center">
+			<div className="w-full max-w-6xl mx-auto">
 				<h2 data-slide="-240" className="section-title">{t.title}</h2>
 
 				{/* Vertical en móvil, horizontal desde md. La línea pasa por el centro de los puntos */}
