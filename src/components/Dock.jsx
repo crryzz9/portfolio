@@ -4,7 +4,7 @@ export default function Dock({
   items,
   panelHeight = 60,
   baseItemSize = 40,
-  magnification = 50,
+  magnification = 45,
   className = '',
 }) {
   const [hoveredIndex, setHoveredIndex] = useState(null)
@@ -12,7 +12,10 @@ export default function Dock({
   const sizes = useMemo(() => {
     return items.map((_, index) => {
       if (hoveredIndex === null) return baseItemSize
-
+      /* Calcula la mida de cada element en funció de la seva 
+        distància a l'element actualment sobrevolat.
+        Els elements més propers a l'índex sobrevolat seran més 
+        grans, mentre que els més llunyans mantindran la mida base. */
       const distance = Math.abs(index - hoveredIndex)
       if (distance === 0) return magnification
       if (distance === 1) return baseItemSize + (magnification - baseItemSize) * 0.45

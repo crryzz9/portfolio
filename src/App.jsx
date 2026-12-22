@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import './App.css'
 import './index.css'
-import { VscAccount, VscArchive, VscHome, VscSettingsGear } from 'react-icons/vsc'
+import { VscCode, VscHome, VscMail, VscPerson } from 'react-icons/vsc'
 
 import { LoadingScreen } from './components/LoadingScreen'
 import { Navbar } from './components/Navbar'
@@ -24,9 +24,9 @@ function App() {
 
   const items = [
     { icon: <VscHome size={18} />, label: 'Home', onClick: () => scrollToSection('home') },
-    { icon: <VscArchive size={18} />, label: 'About', onClick: () => scrollToSection('about') },
-    { icon: <VscAccount size={18} />, label: 'Projects', onClick: () => scrollToSection('projects') },
-    { icon: <VscSettingsGear size={18} />, label: 'Contact', onClick: () => scrollToSection('contact') },
+    { icon: <VscPerson size={18} />, label: 'About', onClick: () => scrollToSection('about') },
+    { icon: <VscCode size={18} />, label: 'Projects', onClick: () => scrollToSection('projects') },
+    { icon: <VscMail size={18} />, label: 'Contact', onClick: () => scrollToSection('contact') },
   ]
 
   return (
