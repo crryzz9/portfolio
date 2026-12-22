@@ -38,7 +38,7 @@ Each section is a full-viewport (`min-h-screen`) component identified by an `id`
 | `Home.jsx` | Done | Typewriter effect and GSAP entrance; both start when `isLoaded` turns true |
 | `About.jsx` | Done | Swapy drag-and-drop info cards; `export default` (unlike other named exports) |
 | `Project.jsx` | Done | Data lives in `src/data/projects.js` (both languages); details open in `ProjectDialog.jsx` |
-| `Contact.jsx` | Done | Email from `VITE_CONTACT_EMAIL` (mailto link, Gmail compose and copy buttons; hidden if unset) and GitHub link; no form, by choice |
+| `Contact.jsx` | Done | Email from `VITE_CONTACT_EMAIL` (mailto link, Gmail compose and copy buttons; hidden if unset) and LinkedIn/GitHub links; no form, by choice |
 
 ### i18n pattern
 There is no i18n library. Each component that needs translated text defines a local `texts = { en: {...}, es: {...} }` object and resolves it via `const t = texts[lang] \|\| texts.en`. Follow this same pattern when adding new sections.

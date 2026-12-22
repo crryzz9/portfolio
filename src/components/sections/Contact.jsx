@@ -1,8 +1,13 @@
 import { useState } from 'react'
 import { FiArrowUpRight, FiCheck, FiCopy } from 'react-icons/fi'
 
-// Se define en .env.local (y en el hosting al publicar). Sin valor, solo se muestra GitHub.
+// Se define en .env.local (y en el hosting al publicar). Sin valor, solo se muestran los enlaces.
 const EMAIL = import.meta.env.VITE_CONTACT_EMAIL
+
+const LINKS = [
+	{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/v%C3%ADctor-reig-herrera-13348b2ab' },
+	{ label: 'GitHub', url: 'https://github.com/crryzz9' },
+]
 
 export const Contact = ({ lang }) => {
 	const texts = {
@@ -70,10 +75,12 @@ export const Contact = ({ lang }) => {
 							</button>
 						</>
 					)}
-					<a href="https://github.com/crryzz9" target="_blank" rel="noreferrer" className={outline}>
-						GitHub
-						<FiArrowUpRight aria-hidden="true" className="text-xl" />
-					</a>
+					{LINKS.map(({ label, url }) => (
+						<a key={label} href={url} target="_blank" rel="noreferrer" className={outline}>
+							{label}
+							<FiArrowUpRight aria-hidden="true" className="text-xl" />
+						</a>
+					))}
 				</div>
 			</div>
 		</section>
