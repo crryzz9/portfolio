@@ -4,6 +4,9 @@
 // - gallery: lista de capturas con ese mismo formato, para la ventana de detalle.
 // - demo y repos: solo se muestran los botones que tengan enlace.
 // - problem, work y decision son opcionales: si falta uno, ese apartado no aparece.
+//   Sin ninguno (ni gallery), tampoco sale el botón de detalle.
+// - inProgress: true muestra "En desarrollo"; false, "Finalizado".
+// - internal: true avisa de que es una herramienta interna. No añadir capturas, nombres ni detalles.
 export const projects = [
   {
     id: 'enjoy-the-blue',
@@ -31,7 +34,8 @@ export const projects = [
   },
   {
     id: 'incidencias',
-    inProgress: true,
+    internal: true,
+    inProgress: false,
     tech: ['Laravel', 'Blade', 'Livewire', 'SQL'],
     repos: [],
     demo: null,
@@ -40,14 +44,10 @@ export const projects = [
     en: {
       name: 'Incident management panel',
       summary: 'An internal company panel for managing incidents.',
-      work: 'A panel connected to an existing database and to an external web service.',
-      decision: 'The existing database is used in read-only mode: the panel consults its data without modifying it.',
     },
     es: {
       name: 'Panel de gestión de incidencias',
       summary: 'Panel interno de empresa para gestionar incidencias.',
-      work: 'Un panel conectado a una base de datos existente y a un webservice externo.',
-      decision: 'La base de datos existente se usa en modo solo consulta: el panel lee sus datos sin modificarlos.',
     },
   },
   {
@@ -78,7 +78,8 @@ export const projects = [
   },
   {
     id: 'facturas',
-    inProgress: true,
+    internal: true,
+    inProgress: false,
     tech: ['PHP', 'Python'],
     repos: [],
     demo: null,
@@ -87,12 +88,10 @@ export const projects = [
     en: {
       name: 'Invoice dashboard',
       summary: 'A monthly invoice dashboard with Excel download and email delivery.',
-      work: 'The monthly dashboard, the Excel download and the email delivery.',
     },
     es: {
       name: 'Dashboard de facturas',
       summary: 'Dashboard mensual de facturas con descarga en Excel y envío por correo.',
-      work: 'El dashboard mensual, la descarga en Excel y el envío por correo.',
     },
   },
 ]

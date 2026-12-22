@@ -22,7 +22,7 @@ export const ProjectDialog = ({ project, lang, t, onClose }) => {
 			<div className="p-6 md:p-10">
 				<div className="flex items-start justify-between gap-4">
 					<div>
-						{project.inProgress && <ProjectStatus label={t.inProgress} />}
+						<ProjectStatus label={project.inProgress ? t.inProgress : t.finished} />
 						<h3 id="project-dialog-title" className="mt-3 text-3xl md:text-5xl font-bold tracking-tight text-balance">{text.name}</h3>
 					</div>
 					<button
