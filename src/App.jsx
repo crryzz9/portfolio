@@ -12,16 +12,40 @@ import About from './components/sections/About' // ✅ Importació correcta si u
 import { Project } from './components/sections/Project'
 import { Contact } from './components/sections/Contact'
 
+// El navegador puede tener el almacenamiento bloqueado: entonces simplemente no se recuerda
+const read = (storage, key) => {
+  try { return window[storage].getItem(key) } catch { return null }
+}
+const save = (storage, key, value) => {
+  try { window[storage].setItem(key, value) } catch { /* no se recuerda */ }
+}
+
+// Idioma elegido antes o, si no hay, el del navegador
+const initialLang = () => {
+  const saved = read('localStorage', 'lang')
+  if (saved === 'en' || saved === 'es') return saved
+  return /^(es|ca|gl|eu)/.test(navigator.language) ? 'es' : 'en'
+}
+
 function App() {
-  const [isLoaded, setIsLoaded] = useState(false)
-  const [lang, setLang] = useState("en") // idioma per defecte
+  // La pantalla de carga sale una vez por visita, no en cada recarga
+  const [isLoaded, setIsLoaded] = useState(() => read('sessionStorage', 'loaded') === '1')
+  const [lang, setLang] = useState(initialLang)
 
   const [active, setActive] = useState('home')
   const mainRef = useRef(null)
   useScrollAnimations(mainRef, lang)
 
   // Estable: si cambiara en cada render, LoadingScreen volvería a empezar
-  const handleLoaded = useCallback(() => setIsLoaded(true), [])
+  const handleLoaded = useCallback(() => {
+    save('sessionStorage', 'loaded', '1')
+    setIsLoaded(true)
+  }, [])
+
+  const changeLang = (next) => {
+    save('localStorage', 'lang', next)
+    setLang(next)
+  }
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -54,7 +78,7 @@ function App() {
     <>
       {!isLoaded && <LoadingScreen onComplete={handleLoaded} />}
       <div className={`min-h-screen transition-opacity duration-700 ${isLoaded ? "opacity-100" : "opacity-0"} bg-black text-gray-200`}>
-        <Navbar items={items} active={active} lang={lang} setLang={setLang} />
+        <Navbar items={items} active={active} lang={lang} setLang={changeLang} />
         <main ref={mainRef} className="overflow-x-clip">
         <Home lang={lang} isLoaded={isLoaded} />
         <About lang={lang} /> {/* ✅ Aquí afegeixes la secció */}
